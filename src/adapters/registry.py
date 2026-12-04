@@ -23,6 +23,13 @@ def _ensure_builtins() -> None:
 
     _LOADERS["codex-jsonl"] = codex
 
+    def chatgpt() -> ProviderAdapter:
+        from src.adapters.chatgpt_manual import ChatGPTManualAdapter
+
+        return ChatGPTManualAdapter()
+
+    _LOADERS["chatgpt-manual"] = chatgpt
+
     try:
         from src.adapters.perplexity_manual import PerplexityManualAdapter
 

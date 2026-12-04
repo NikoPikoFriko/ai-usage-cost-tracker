@@ -1,0 +1,3 @@
+line_id,date,amount,currency,description
+synthetic-1,2024-01-03,12.34,USD,Example subscription charge
+synthetic-2,2024-01-04,5.67,EUR,Example invoice adjustment
