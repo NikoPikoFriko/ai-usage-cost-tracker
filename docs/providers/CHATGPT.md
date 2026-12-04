@@ -22,9 +22,11 @@ be unique across your ChatGPT invoice lines, not merely within a file. Without
 one, identity uses the date, description, and occurrence number among identical
 date/description lines. Thus changing a date or description, or reordering
 otherwise identical lines, can create different identities; supply stable
-`line_id` values for corrections. Re-imports upsert the same identity rather
-than retaining historical versions. Descriptions are stored as labels: omit
-account identifiers, prompts, and secrets. See the fully synthetic fixture
+`line_id` values for corrections. Separate files with the same date and
+description can also collide and overwrite a line; use distinct stable IDs
+when importing such files. Re-imports upsert the same identity rather than
+retaining historical versions. Descriptions are stored as labels: omit account
+identifiers, prompts, and secrets. See the fully synthetic fixture
 `tests/fixtures/chatgpt_invoice_sample.csv`.
 
 Invoice lines use the separate `invoice_line` rail and null tokens. Amounts
