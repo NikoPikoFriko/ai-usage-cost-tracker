@@ -4,6 +4,11 @@ codex-jsonl:
   product: codex
   docs: docs/providers/CODEX.md
 
+chatgpt-manual:
+  channel_id: chatgpt_manual
+  product: chatgpt
+  docs: docs/providers/CHATGPT.md
+
 perplexity-manual:
   channel_id: perplexity_manual
   product: perplexity

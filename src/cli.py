@@ -103,6 +103,20 @@ def cmd_ingest_gemini(args: argparse.Namespace) -> int:
     return _persist_result("gemini_manual", result, args.export)
 
 
+def cmd_ingest_chatgpt(args: argparse.Namespace) -> int:
+    try:
+        result = run_adapter(
+            "chatgpt-manual",
+            monthly_usd=args.monthly_usd,
+            period=args.period,
+            csv_path=Path(args.csv) if args.csv else None,
+        )
+    except (ValueError, OSError, UnicodeError) as exc:
+        print(f"ChatGPT ingest: {exc}", file=sys.stderr)
+        return 2
+    return _persist_result("chatgpt_manual", result, args.export)
+
+
 def cmd_ingest_cash_trail(args: argparse.Namespace) -> int:
     db = TrackerDB(DB_PATH)
     started_at = _now()
@@ -315,6 +329,14 @@ def main(argv: list[str] | None = None) -> int:
     ge.add_argument("--export", action="store_true", default=True)
     ge.add_argument("--no-export", action="store_false", dest="export")
     ge.set_defaults(func=cmd_ingest_gemini)
+
+    chat = ing_sub.add_parser("chatgpt-manual", help="ChatGPT seat + optional invoice CSV")
+    chat.add_argument("--monthly-usd", type=float, default=None)
+    chat.add_argument("--period", default=None, help="YYYY-MM")
+    chat.add_argument("--csv", default=None, help="Local invoice CSV path")
+    chat.add_argument("--export", action="store_true", default=True)
+    chat.add_argument("--no-export", action="store_false", dest="export")
+    chat.set_defaults(func=cmd_ingest_chatgpt)
 
     cash = ing_sub.add_parser(
         "cash-trail",
